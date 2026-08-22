@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MediScan — Your Lab Report Analysis</title>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- TOP NAVIGATION -->
+  <nav class="top-nav">
+    <div class="nav-logo">
+      <img src="assets/logo.png" alt="MediScan Logo" />
+      <span class="logo-text">MediScan</span>
+    </div>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="about.html" class="nav-link">About</a>
+    </div>
+    <div class="nav-right">
+      <a href="about.html" class="help-btn">Help</a>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- Results Header -->
+    <div class="results-header">
+      <div class="results-header-text">
+        <h1 class="results-title animate-slide-up">Your Lab Report Analysis</h1>
+        <p class="results-subtitle animate-slide-up-delay">Here is what your report says, in simple words.</p>
+      </div>
+      <!-- Animated progress bar -->
+      <div class="results-progress-bar">
+        <div class="results-progress-fill" id="resultsProgressFill"></div>
+      </div>
+    </div>
+
+    <!-- Results Row 1: Table + Summary -->
+    <div class="results-two-col">
+
+      <!-- Left: Lab Results Table -->
+      <div class="result-card table-card">
+        <div class="result-card-header">
+          <h2 class="result-card-title">
+            <i class="fa-solid fa-vials"></i>
+            What Your Report Found
+          </h2>
+        </div>
+        <div class="lab-table-wrapper">
+          <table class="lab-table">
+            <thead>
+              <tr>
+                <th>Test Name</th>
+                <th>Your Value</th>
+                <th>Normal Range</th>
+                <th>Unit</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="labTableBody">
+              <tr class="lab-row animate-row-in" style="--row-delay: 0.1s">
+                <td>Haemoglobin</td>
+                <td><strong>11.2</strong></td>
+                <td>12.0 – 15.5</td>
+                <td>g/dL</td>
+                <td><span class="status-badge low">Low</span></td>
+              </tr>
+              <tr class="lab-row animate-row-in" style="--row-delay: 0.25s">
+                <td>Blood Sugar (Fasting)</td>
+                <td><strong>95</strong></td>
+                <td>70 – 100</td>
+                <td>mg/dL</td>
+                <td><span class="status-badge normal">Normal</span></td>
+              </tr>
+              <tr class="lab-row animate-row-in" style="--row-delay: 0.4s">
+                <td>Total Cholesterol</td>
+                <td><strong>240</strong></td>
+                <td>&lt; 200</td>
+                <td>mg/dL</td>
+                <td><span class="status-badge high">High</span></td>
+              </tr>
+              <tr class="lab-row animate-row-in" style="--row-delay: 0.55s">
+                <td>WBC Count</td>
+                <td><strong>7.2</strong></td>
+                <td>4.5 – 11.0</td>
+                <td>10³/µL</td>
+                <td><span class="status-badge normal">Normal</span></td>
+              </tr>
+              <tr class="lab-row animate-row-in" style="--row-delay: 0.7s">
+                <td>Platelet Count</td>
+                <td><strong>150</strong></td>
+                <td>150 – 400</td>
+                <td>10³/µL</td>
+                <td><span class="status-badge normal">Normal</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Right: Plain Language Summary -->
+      <div class="result-card summary-card pulse-shadow">
+        <div class="result-card-header">
+          <h2 class="result-card-title">
+            <i class="fa-solid fa-comment-medical"></i>
+            Plain Language Summary
+          </h2>
+          <button class="audio-btn" onclick="playExplanation()" title="Listen to summary">
+            <i class="fa-solid fa-volume-high"></i>
+          </button>
+        </div>
+        <div class="summary-body" id="explanationText">
+          <p>Your recent blood test shows that your <strong>blood sugar levels are completely normal</strong>, which is great news.</p>
+          <p>However, your <strong>haemoglobin is slightly low</strong>, meaning you might feel a bit more tired than usual. Eating iron-rich foods like spinach and lentils can help.</p>
+          <p>Your <strong>cholesterol is higher than the recommended range</strong>. Reducing fried foods and taking short daily walks can help bring this down over time.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Results Row 2: Chat Section -->
+    <div class="chat-section">
+      <div class="chat-section-header">
+        <i class="fa-solid fa-comments chat-section-icon"></i>
+        <div>
+          <h2 class="chat-label">Ask MediScan</h2>
+          <p class="chat-sublabel">Have questions about your report? Ask here.</p>
+        </div>
+      </div>
+      <div class="chat-container">
+        <div class="chat-messages" id="chatMessages">
+          <div class="chat-bubble agent">
+            <div class="agent-avatar"><i class="fa-solid fa-laptop-medical"></i></div>
+            <div class="bubble-content">
+              <div class="bubble-text" id="bubble_first">Hello! I'm your MediScan assistant. I can help explain your medical report and answer questions about your results. What would you like to know?</div>
+              <button class="bubble-speak-btn" onclick="speakBubble('bubble_first', this)" title="Listen to this response">
+                <i class="fa-solid fa-volume-low"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="chat-input-bar">
+          <button class="mic-btn" onclick="toggleMic()" title="Voice input" id="micBtn">
+            <i class="fa-solid fa-microphone"></i>
+          </button>
+          <input
+            type="text"
+            class="chat-input"
+            id="chatInput"
+            placeholder="Ask a question about your report...."
+            onkeypress="handleChatKeypress(event)"
+          />
+          <button class="send-btn" onclick="sendMessage()" title="Send">
+            <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-left">
+      <img src="assets/logo.png" alt="MediScan Logo" style="height:24px; width:auto;" />
+      <span class="logo-text">MediScan</span>
+    </div>
+    <div class="footer-center">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Accessibility</a>
+      <a href="about.html">About</a>
+    </div>
+    <div class="footer-right">
+      &copy; 2026 MediScan Health. Human-Centric Care.
+    </div>
+  </footer>
+
+  <!-- MOBILE BOTTOM NAVIGATION -->
+  <nav class="bottom-nav">
+    <a href="index.html" class="bottom-nav-item">
+      <i class="fa-solid fa-house"></i>
+      <span>Home</span>
+    </a>
+    <a href="index.html" class="bottom-nav-item new-scan">
+      <div class="new-scan-btn">
+        <i class="fa-solid fa-camera-retro"></i>
+      </div>
+      <span>New Scan</span>
+    </a>
+    <a href="about.html" class="bottom-nav-item">
+      <i class="fa-solid fa-circle-info"></i>
+      <span>About</span>
+    </a>
+  </nav>
+
+  <!-- Floating Action Button -->
+  <a href="index.html" class="fab">
+    <i class="fa-solid fa-camera-retro"></i>
+    <span class="fab-text">New Scan</span>
+  </a>
+
+  <script>
+    window.addEventListener('load', function() {
+      // Load real lab results from sessionStorage if available
+      const labResults = sessionStorage.getItem('labResults');
+      const explanation = sessionStorage.getItem('explanation');
+
+      if (labResults) {
+        const results = JSON.parse(labResults);
+        const tbody = document.getElementById('labTableBody');
+        if (tbody && results.length > 0) {
+          tbody.innerHTML = '';
+          results.forEach((row, index) => {
+            const delay = (index + 1) * 0.15;
+            const status = row.Status || row.status || '';
+            const badgeClass = status.toLowerCase() === 'normal' ? 'normal' :
+                              status.toLowerCase() === 'low' ? 'low' : 'high';
+            tbody.innerHTML += `
+              <tr class="lab-row animate-row-in" style="--row-delay: ${delay}s">
+                <td>${row['Test Name'] || row.test_name || ''}</td>
+                <td><strong>${row['Your Value'] || row.your_value || ''}</strong></td>
+                <td>${row['Normal Range'] || row.normal_range || ''}</td>
+                <td>${row['Unit'] || row.unit || ''}</td>
+                <td><span class="status-badge ${badgeClass}">${status}</span></td>
+              </tr>
+            `;
+          });
+        }
+      }
+
+      if (explanation) {
+        const el = document.getElementById('explanationText');
+
+        if (el) {
+          el.innerHTML = '';
+
+          const formattedExplanation = explanation
+            .replace(/\r\n/g, '\n')
+            .replace(/\s+-\s+/g, '\n- ')
+            .trim();
+
+          const lines = formattedExplanation.split(/\n+/);
+
+          let currentList = null;
+
+          lines.forEach(line => {
+            line = line.trim();
+
+            if (!line) return;
+
+            // Section heading
+            if (
+              line.endsWith(':') &&
+              !line.startsWith('- ')
+            ) {
+              currentList = null;
+
+              const heading = document.createElement('div');
+              heading.className = 'summary-heading';
+              heading.textContent = line;
+
+              el.appendChild(heading);
+            }
+
+            // Bullet point
+            else if (line.startsWith('- ')) {
+              if (!currentList) {
+                currentList = document.createElement('ul');
+                currentList.className = 'summary-list';
+                el.appendChild(currentList);
+              }
+
+              const li = document.createElement('li');
+              li.textContent = line.substring(2).trim();
+
+              currentList.appendChild(li);
+            }
+
+            // Normal paragraph
+            else {
+              currentList = null;
+
+              const p = document.createElement('p');
+              p.textContent = line;
+
+              el.appendChild(p);
+            }
+          });
+        }
+      }
+    });
+  </script>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MediScan — Understand Your Lab Reports</title>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- DESKTOP TOP NAVIGATION -->
+  <nav class="top-nav">
+    <div class="nav-logo">
+      <img src="assets/logo.png" alt="MediScan Logo" />
+      <span class="logo-text">MediScan</span>
+    </div>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link active">Home</a>
+      <a href="about.html" class="nav-link">About</a>
+    </div>
+    <div class="nav-right">
+      <a href="about.html" class="help-btn">Help</a>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-badge animate-fade-in">
+        <i class="fa-solid fa-lightbulb"></i>
+        <span>Making medical reports easier to understand</span>
+      </div>
+      <h1 class="hero-heading animate-slide-up">
+        Understand your lab reports.
+        <span class="hero-accent">In your language. In your words.</span>
+      </h1>
+      <p class="hero-subtext animate-slide-up-delay">
+        Upload your medical lab report and MediScan will explain what
+        every value means — in simple, clear words you can understand.
+      </p>
+      <div class="hero-stats animate-fade-in-delay">
+        <div class="hero-stat">
+          <span class="stat-number">Free</span>
+          <span class="stat-label">No Registration Needed</span>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat">
+          <span class="stat-number">100%</span>
+          <span class="stat-label">Private & Secure</span>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat">
+          <span class="stat-number">AI</span>
+          <span class="stat-label">Powered Analysis</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Upload Section -->
+    <section class="upload-section">
+      <div class="upload-card animate-scale-in" id="uploadCard">
+        <div class="upload-area" id="uploadArea"
+             ondragover="handleDragOver(event)"
+             ondragleave="handleDragLeave(event)"
+             ondrop="handleDrop(event)">
+          <div class="upload-icon-wrapper">
+            <i class="fa-regular fa-file-lines upload-icon"></i>
+          </div>
+          <h2 class="upload-title">Drag & drop your lab report here</h2>
+          <p class="upload-subtitle">or click to browse your files. Supports PDF.</p>
+          <button class="select-btn" onclick="document.getElementById('fileInput').click()">
+            Select File
+          </button>
+          <input type="file" id="fileInput" accept=".pdf,.jpg,.jpeg,.png"
+                 style="display:none" onchange="handleFileSelect(event)"/>
+        </div>
+
+        <!-- File Preview -->
+        <div class="file-preview" id="filePreview" style="display:none">
+          <div class="file-preview-inner">
+            <i class="fa-regular fa-file-lines file-preview-icon"></i>
+            <div class="file-preview-info">
+              <span class="file-preview-name" id="fileName"></span>
+              <span class="file-preview-size" id="fileSize"></span>
+            </div>
+            <button class="file-remove-btn" onclick="removeFile()">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+          <button class="analyze-btn" onclick="analyzeDocument()">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            Analyze Report
+          </button>
+        </div>
+
+        <!-- Progress Indicator -->
+        <div class="progress-section" id="progressSection" style="display:none">
+          <div class="progress-steps">
+            <div class="progress-step" id="step1">
+              <div class="step-circle active">
+                <i class="fa-solid fa-file-import"></i>
+              </div>
+              <span class="step-label">Extract</span>
+            </div>
+            <div class="progress-line" id="line1"></div>
+            <div class="progress-step" id="step2">
+              <div class="step-circle">
+                <i class="fa-solid fa-comment-medical"></i>
+              </div>
+              <span class="step-label">Explain</span>
+            </div>
+            <div class="progress-line" id="line2"></div>
+            <div class="progress-step" id="step3">
+              <div class="step-circle">
+                <i class="fa-solid fa-comments"></i>
+              </div>
+              <span class="step-label">Summarize</span>
+            </div>
+          </div>
+          <p class="progress-text" id="progressText">Extracting information...</p>
+        </div>
+      </div>
+
+      <!-- Secure Badge -->
+      <div class="secure-badge">
+        <i class="fa-solid fa-lock"></i>
+        <span>SECURE & PRIVATE</span>
+      </div>
+      <p class="secure-text">
+        Your documents are encrypted end-to-end and automatically deleted after processing.
+      </p>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+      <h2 class="features-heading animate-slide-up">How MediScan helps you</h2>
+      <div class="features-grid">
+        <div class="feature-card animate-card-in" style="--card-delay: 0s">
+          <div class="feature-icon-wrapper orange">
+            <i class="fa-solid fa-vials"></i>
+          </div>
+          <h3 class="feature-title">Lab Report Analysis</h3>
+          <p class="feature-text">Automatically identifies every blood test value and tells you whether it is Normal, Low, or High based on standard medical ranges.</p>
+        </div>
+        <div class="feature-card animate-card-in" style="--card-delay: 0.1s">
+          <div class="feature-icon-wrapper green">
+            <i class="fa-solid fa-language"></i>
+          </div>
+          <h3 class="feature-title">Plain Language</h3>
+          <p class="feature-text">Complex medical terms explained simply and clearly, so you can easily understand what your test results mean.</p>
+        </div>
+        <div class="feature-card animate-card-in" style="--card-delay: 0.2s">
+          <div class="feature-icon-wrapper terracotta">
+            <i class="fa-solid fa-volume-high"></i>
+          </div>
+          <h3 class="feature-title">Listen to Results</h3>
+          <p class="feature-text">Can't read the screen? Tap the speaker icon to hear your lab report explanation read aloud clearly.</p>
+        </div>
+        <div class="feature-card animate-card-in" style="--card-delay: 0.3s">
+          <div class="feature-icon-wrapper sage">
+            <i class="fa-solid fa-comments"></i>
+          </div>
+          <h3 class="feature-title">Ask Questions</h3>
+          <p class="feature-text">Have doubts about a specific value? Ask MediScan's AI assistant and get clear, simple answers instantly.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-left">
+      <img src="assets/logo.png" alt="MediScan Logo" style="height:24px; width:auto;" />
+      <span class="logo-text">MediScan</span>
+    </div>
+    <div class="footer-center">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Accessibility</a>
+      <a href="about.html">About</a>
+    </div>
+    <div class="footer-right">
+      &copy; 2026 MediScan Health. Human-Centric Care.
+    </div>
+  </footer>
+
+  <!-- MOBILE BOTTOM NAVIGATION -->
+  <nav class="bottom-nav">
+    <a href="index.html" class="bottom-nav-item active">
+      <i class="fa-solid fa-house"></i>
+      <span>Home</span>
+    </a>
+    <a href="about.html" class="bottom-nav-item">
+      <i class="fa-solid fa-circle-info"></i>
+      <span>About</span>
+    </a>
+  </nav>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MediScan — About</title>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- TOP NAVIGATION -->
+  <nav class="top-nav">
+    <div class="nav-logo">
+      <img src="assets/logo.png" alt="MediScan Logo" />
+      <span class="logo-text">MediScan</span>
+    </div>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="about.html" class="nav-link active">About</a>
+    </div>
+    <div class="nav-right">
+      <a href="about.html" class="help-btn">Help</a>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- About Hero -->
+    <section class="about-hero">
+      <div class="about-hero-content">
+        <div class="about-badge animate-fade-in">
+          <i class="fa-solid fa-heart-pulse"></i>
+          <span>Social Good · Healthcare · AI</span>
+        </div>
+        <h1 class="about-heading animate-slide-up">
+          Making medical knowledge
+          <span class="hero-accent">accessible to everyone.</span>
+        </h1>
+        <p class="about-subtext animate-slide-up-delay">
+          MediScan was built to solve a real problem faced by millions of rural
+          patients in India — receiving lab reports they cannot understand,
+          in medical language they have never been taught.
+        </p>
+      </div>
+      <div class="about-hero-visual animate-fade-in-delay">
+        <div class="about-visual-card">
+          <i class="fa-solid fa-file-waveform about-visual-icon"></i>
+          <div class="about-visual-dots">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="about-visual-result">
+            <span class="status-badge normal">Normal</span>
+            <span class="status-badge low">Low</span>
+            <span class="status-badge high">High</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Problem Statement -->
+    <section class="about-section animate-section">
+      <div class="about-section-icon terracotta">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+      </div>
+      <div class="about-section-content">
+        <h2 class="about-section-heading">The Problem</h2>
+        <p class="about-section-text">
+          Rural patients in India often receive medical lab reports written in complex
+          clinical terminology that they cannot understand. They visit multiple doctors
+          and hospitals carrying physical documents, often without knowing what their
+          own test results mean. There is no accessible, affordable tool that bridges
+          this gap between medical data and patient understanding.
+        </p>
+        <div class="problem-stats">
+          <div class="problem-stat">
+            <span class="problem-stat-number">70%</span>
+            <span class="problem-stat-label">of India's population lives in rural areas</span>
+          </div>
+          <div class="problem-stat">
+            <span class="problem-stat-number">1 in 3</span>
+            <span class="problem-stat-label">patients cannot read their own lab report</span>
+          </div>
+          <div class="problem-stat">
+            <span class="problem-stat-number">₹0</span>
+            <span class="problem-stat-label">cost to patients — completely free to use</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Solution -->
+    <section class="about-section about-section-alt animate-section">
+      <div class="about-section-icon sage">
+        <i class="fa-solid fa-lightbulb"></i>
+      </div>
+      <div class="about-section-content">
+        <h2 class="about-section-heading">The Solution</h2>
+        <p class="about-section-text">
+          MediScan is a responsive web application that allows any patient to upload their lab report — as a photo or PDF — and instantly receive a plain-language explanation of every test value. It tells you what is Normal, Low, or High, explains what each result means in simple words, and lets you ask follow-up questions to an AI assistant. The application is designed to make medical reports easier to understand and more accessible, including for patients who prefer to listen to the explanation rather than read it.
+        </p>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works animate-section">
+      <h2 class="about-section-heading centered">How It Works</h2>
+      <div class="steps-grid">
+        <div class="step-item animate-card-in" style="--card-delay: 0s">
+          <div class="step-number">1</div>
+          <div class="step-icon-wrapper">
+            <i class="fa-solid fa-upload"></i>
+          </div>
+          <h3 class="step-title">Upload</h3>
+          <p class="step-text">Take a photo or upload a PDF of your lab report.</p>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step-item animate-card-in" style="--card-delay: 0.15s">
+          <div class="step-number">2</div>
+          <div class="step-icon-wrapper">
+            <i class="fa-solid fa-vials"></i>
+          </div>
+          <h3 class="step-title">Analyze</h3>
+          <p class="step-text">Azure AI extracts every test value and checks it against normal ranges.</p>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step-item animate-card-in" style="--card-delay: 0.3s">
+          <div class="step-number">3</div>
+          <div class="step-icon-wrapper">
+            <i class="fa-solid fa-comment-medical"></i>
+          </div>
+          <h3 class="step-title">Explain</h3>
+          <p class="step-text">Get a plain-language explanation of every test value — or listen to it read aloud.</p>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step-item animate-card-in" style="--card-delay: 0.45s">
+          <div class="step-number">4</div>
+          <div class="step-icon-wrapper">
+            <i class="fa-solid fa-comments"></i>
+          </div>
+          <h3 class="step-title">Ask</h3>
+          <p class="step-text">Have doubts? Ask MediScan's AI assistant for clear answers.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technology -->
+    <section class="about-section animate-section">
+      <div class="about-section-icon orange">
+        <i class="fa-solid fa-microchip"></i>
+      </div>
+      <div class="about-section-content">
+        <h2 class="about-section-heading">Technology Used</h2>
+        <p class="about-section-text">MediScan is built using Microsoft Azure AI services as part of the Cognizant CSR AI Training Program.</p>
+        <div class="tech-grid">
+          <div class="tech-item">
+            <i class="fa-solid fa-file-waveform"></i>
+            <span>Azure Content Understanding — Lab report extraction</span>
+          </div>
+          <div class="tech-item">
+            <i class="fa-solid fa-robot"></i>
+            <span>Azure AI Web Search — Conversational assistant</span>
+          </div>
+          <div class="tech-item">
+            <i class="fa-solid fa-volume-high"></i>
+            <span>Web Speech API — Text-to-speech for low-literacy users</span>
+          </div>
+          <div class="tech-item">
+            <i class="fa-solid fa-microphone"></i>
+            <span>Web Speech API — Voice input for hands-free question asking</span>
+          </div>
+          <div class="tech-item">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>Azure AI Guardrails — Safe and responsible AI</span>
+          </div>
+          <div class="tech-item">
+            <i class="fa-solid fa-cloud"></i>
+            <span>Microsoft Foundry Portal — Model deployment and management</span>
+          </div>
+          
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-left">
+      <img src="assets/logo.png" alt="MediScan Logo" style="height:24px; width:auto;" />
+      <span class="logo-text">MediScan</span>
+    </div>
+    <div class="footer-center">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Accessibility</a>
+      <a href="about.html">About</a>
+    </div>
+    <div class="footer-right">
+      &copy; 2026 MediScan Health. Human-Centric Care.
+    </div>
+  </footer>
+
+  <!-- MOBILE BOTTOM NAVIGATION -->
+  <nav class="bottom-nav">
+    <a href="index.html" class="bottom-nav-item">
+      <i class="fa-solid fa-house"></i>
+      <span>Home</span>
+    </a>
+    <a href="index.html" class="bottom-nav-item new-scan">
+      <div class="new-scan-btn">
+        <i class="fa-solid fa-camera-retro"></i>
+      </div>
+      <span>New Scan</span>
+    </a>
+    <a href="about.html" class="bottom-nav-item active">
+      <i class="fa-solid fa-circle-info"></i>
+      <span>About</span>
+    </a>
+  </nav>
+
+  <!-- Floating Action Button -->
+  <a href="index.html" class="fab">
+    <i class="fa-solid fa-camera-retro"></i>
+    <span class="fab-text">New Scan</span>
+  </a>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
