@@ -29,7 +29,6 @@ Microsoft Azure AI services.
 | AI Model | Azure OpenAI (GPT) |
 | File Search | Azure Vector Store |
 | Web Search | Azure AI Web Search |
-| Deployment | Microsoft Foundry Portal |
 
 ---
 
@@ -46,7 +45,7 @@ MediScan/
 │ ├── js/
 │ │ └── main.js # Frontend logic
 │ └── assets/
-│ └── logo.png # MediScan logo
+│   └── logo.png # MediScan logo
 ├── app.py # Flask backend — analyze + chat routes
 ├── requirements.txt # Python dependencies
 ├── .env # Environment variables (not pushed to GitHub)
